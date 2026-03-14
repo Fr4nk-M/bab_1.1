@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0F19">
+    <title>Bab 1: Alfabet & Pengejaan Lengkap - EnglishPath</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <script>
+        if (typeof tailwind !== 'undefined') {
+            tailwind.config = {
+                darkMode: 'class',
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Outfit', 'sans-serif'],
+                            display: ['Space Grotesk', 'sans-serif'],
+                        },
+                        colors: {
+                            dark: {
+                                900: '#0B0F19',
+                                800: '#111827',
+                                700: '#1F2937',
+                            },
+                            brand: {
+                                cyan: '#06b6d4',
+                                violet: '#8b5cf6',
+                                emerald: '#10b981',
+                                accent: '#f43f5e',
+                                gold: '#fbbf24',
+                            }
+                        },
+                        animation: {
+                            'float-in': 'floatIn 0.8s ease-out forwards',
+                            'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                            'pop': 'pop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+                        },
+                        keyframes: {
+                            floatIn: {
+                                '0%': { opacity: '0', transform: 'translateY(30px)' },
+                                '100%': { opacity: '1', transform: 'translateY(0)' }
+                            },
+                            pop: {
+                                '0%': { transform: 'scale(0.8)', opacity: '0' },
+                                '100%': { transform: 'scale(1)', opacity: '1' }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #e2e8f0;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        #particles-js {
+            position: fixed;
+            inset: 0;
+            z-index: 0; 
+            pointer-events: none; 
+        }
+
+        .glass-nav {
+            background: rgba(11, 15, 25, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.6) 0%, rgba(15, 23, 42, 0.8) 100%);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(148, 163, 184, 0.1);
+            box-shadow: 0 10px 40px -10px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .glass-card:hover {
+            border-color: rgba(6, 182, 212, 0.3);
+        }
+
+        .btn-cyber {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .btn-cyber::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+        .btn-cyber:hover::after { transform: translateX(100%); }
+        .btn-cyber:active { transform: scale(0.96); }
+
+        /* Tooltip Kamus */
+        #dictionary-tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(139, 92, 246, 0.5);
+            border-radius: 12px;
+            padding: 16px;
+            max-width: 280px;
+            z-index: 1000;
+            color: white;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.6), 0 0 20px rgba(139, 92, 246, 0.2);
+            display: none;
+            animation: pop 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        #dictionary-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            margin-left: -6px;
+            border-width: 6px;
+            border-style: solid;
+            border-color: rgba(15, 23, 42, 0.95) transparent transparent transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0B0F19; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-cyan selection:text-dark-900 text-lg">
+
+    <!-- Background Particles -->
+    <div id="particles-js"></div>
+    
+    <!-- Kamus Mini Popup -->
+    <div id="dictionary-tooltip">
+        <div class="flex justify-between items-center mb-3 border-b border-white/10 pb-2">
+            <span id="dt-word" class="font-display font-bold text-xl text-brand-cyan capitalize tracking-wide">Word</span>
+            <button onclick="closeTooltip()" class="text-slate-400 hover:text-white transition-colors bg-slate-800 rounded-full w-6 h-6 flex items-center justify-center text-xs">✕</button>
+        </div>
+        <div id="dt-content" class="text-sm text-slate-300 leading-relaxed font-sans">
+            Mencari definisi...
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="glass-nav fixed top-0 w-full z-50 transition-all duration-300">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 h-20 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-cyan to-brand-violet flex items-center justify-center shadow-lg shadow-brand-violet/20">
+                    <span class="text-xl">🌐</span>
+                </div>
+                <span class="font-display font-bold text-2xl text-white tracking-tight hidden sm:inline">English<span class="text-brand-cyan">Path</span></span>
+            </div>
+            
+            <a href="#" onclick="playSound('click')" class="text-sm font-bold text-slate-400 hover:text-white transition-colors flex items-center gap-2 px-4 py-2 rounded-lg hover:bg-slate-800">
+                <span>&larr;</span> Kembali ke Menu
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 pt-32 pb-24 space-y-12">
+        
+        <!-- Header Section -->
+        <header class="text-center animate-float-in">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 text-brand-cyan text-xs font-bold border border-blue-500/20 mb-6 uppercase tracking-widest">
+                <span>📘</span> Tata Bahasa • Pemula (A1)
+            </div>
+            <h1 class="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-white mb-6 tracking-tight leading-tight">
+                Bab 1: Alfabet, Pengucapan <span class="text-brand-cyan">(Phonics)</span>, dan Pengejaan
+            </h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+                Menguasai alfabet dan sistem bunyi bahasa Inggris adalah fondasi mutlak. Berbeda dengan bahasa Indonesia yang cenderung dibaca sesuai tulisannya (fonetis), bahasa Inggris memiliki aturan bunyi yang lebih dinamis.
+            </p>
+            <div class="mt-6 inline-flex items-center gap-2 bg-slate-800/50 px-4 py-2 rounded-xl text-sm text-slate-400 border border-slate-700">
+                <span class="text-brand-gold">💡 Tip:</span> Blok kata yang berwarna <span class="text-brand-cyan font-bold">biru</span> untuk melihat terjemahannya di kamus mini!
+            </div>
+        </header>
+
+        <!-- Bagian 1: Alfabet -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 animate-float-in" style="animation-delay: 0.1s;">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-cyan/20 flex items-center justify-center text-2xl border border-brand-cyan/30 text-brand-cyan shadow-inner">1</div>
+                <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Alfabet Bahasa Inggris & Fonetik Dasar</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-8">
+                Bahasa Inggris menggunakan 26 huruf Latin standar. Berikut adalah panduan komprehensif cara pelafalan setiap huruf, lengkap dengan penulisan fonetik (IPA - International Phonetic Alphabet) dan padanan bunyinya.
+            </p>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Abjad Grid Detailed -->
+                <script>
+                    const alphabetsDetailed = [
+                        {l: 'A', ipa: '/eɪ/', h: 'ei', basic: 'Apple', basicT: 'apel', adv: 'Aviation', advT: 'penerbangan'},
+                        {l: 'B', ipa: '/biː/', h: 'bii', basic: 'Book', basicT: 'buku', adv: 'Behavior', advT: 'perilaku'},
+                        {l: 'C', ipa: '/siː/', h: 'sii', basic: 'Cat', basicT: 'kucing', adv: 'Circumstance', advT: 'keadaan'},
+                        {l: 'D', ipa: '/diː/', h: 'dii', basic: 'Dog', basicT: 'anjing', adv: 'Development', advT: 'perkembangan'},
+                        {l: 'E', ipa: '/iː/', h: 'ii', basic: 'Egg', basicT: 'telur', adv: 'Exaggerate', advT: 'melebih-lebihkan'},
+                        {l: 'F', ipa: '/ɛf/', h: 'ef', basic: 'Fish', basicT: 'ikan', adv: 'Fundamental', advT: 'mendasar'},
+                        {l: 'G', ipa: '/dʒiː/', h: 'jii', basic: 'Goat', basicT: 'kambing', adv: 'Generation', advT: 'generasi'},
+                        {l: 'H', ipa: '/eɪtʃ/', h: 'eich', basic: 'Hat', basicT: 'topi', adv: 'Hypothesis', advT: 'hipotesis'},
+                        {l: 'I', ipa: '/aɪ/', h: 'ai', basic: 'Ice', basicT: 'es', adv: 'Identification', advT: 'identifikasi'},
+                        {l: 'J', ipa: '/dʒeɪ/', h: 'jei', basic: 'Jump', basicT: 'lompat', adv: 'Jurisdiction', advT: 'yurisdiksi'},
+                        {l: 'K', ipa: '/keɪ/', h: 'kei', basic: 'King', basicT: 'raja', adv: 'Knowledge', advT: 'pengetahuan'},
+                        {l: 'L', ipa: '/ɛl/', h: 'el', basic: 'Lion', basicT: 'singa', adv: 'Legitimate', advT: 'sah'},
+                        {l: 'M', ipa: '/ɛm/', h: 'em', basic: 'Monkey', basicT: 'monyet', adv: 'Manipulation', advT: 'manipulasi'},
+                        {l: 'N', ipa: '/ɛn/', h: 'en', basic: 'Nest', basicT: 'sarang', adv: 'Negotiation', advT: 'negosiasi'},
+                        {l: 'O', ipa: '/oʊ/', h: 'ou', basic: 'Owl', basicT: 'burung hantu', adv: 'Observation', advT: 'pengamatan'},
+                        {l: 'P', ipa: '/piː/', h: 'pii', basic: 'Pen', basicT: 'pulpen', adv: 'Philosophy', advT: 'filosofi'},
+                        {l: 'Q', ipa: '/kjuː/', h: 'kiyu', basic: 'Queen', basicT: 'ratu', adv: 'Quantitative', advT: 'kuantitatif'},
+                        {l: 'R', ipa: '/ɑːr/', h: 'aar', basic: 'Rose', basicT: 'mawar', adv: 'Responsibility', advT: 'tanggung jawab'},
+                        {l: 'S', ipa: '/ɛs/', h: 'es', basic: 'Sun', basicT: 'matahari', adv: 'Significant', advT: 'signifikan'},
+                        {l: 'T', ipa: '/tiː/', h: 'tii', basic: 'Tree', basicT: 'pohon', adv: 'Technology', advT: 'teknologi'},
+                        {l: 'U', ipa: '/juː/', h: 'yuu', basic: 'Umbrella', basicT: 'payung', adv: 'Ubiquitous', advT: 'ada di mana-mana'},
+                        {l: 'V', ipa: '/viː/', h: 'vii', basic: 'Van', basicT: 'mobil van', adv: 'Volunteer', advT: 'sukarelawan'},
+                        {l: 'W', ipa: '/ˈdʌbəl.juː/', h: 'dabel-yu', basic: 'Water', basicT: 'air', adv: 'Wonderful', advT: 'luar biasa'},
+                        {l: 'X', ipa: '/ɛks/', h: 'eks', basic: 'X-ray', basicT: 'sinar-x', adv: 'Xenophobia', advT: 'xenofobia'},
+                        {l: 'Y', ipa: '/waɪ/', h: 'wai', basic: 'Yellow', basicT: 'kuning', adv: 'Yesterday', advT: 'kemarin'},
+                        {l: 'Z', ipa: '/zɛd/ or /ziː/', h: 'zed / zii', basic: 'Zebra', basicT: 'zebra', adv: 'Zoology', advT: 'ilmu hewan'}
+                    ];
+                    document.write(alphabetsDetailed.map(item => `
+                        <div class="p-4 rounded-xl bg-dark-800/80 border border-slate-700 hover:border-brand-cyan transition-all group flex flex-col shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <div class="text-3xl font-display font-bold text-white group-hover:text-brand-cyan transition-colors">${item.l}</div>
+                                <div class="text-right">
+                                    <div class="text-[11px] font-mono text-brand-violet">${item.ipa}</div>
+                                    <div class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">(${item.h})</div>
+                                </div>
+                            </div>
+                            <div class="bg-dark-900/50 p-2.5 rounded-lg flex-grow flex flex-col justify-center gap-1.5 border border-slate-700/50">
+                                <div class="text-xs text-slate-300">
+                                    <span class="text-[10px] text-slate-500 uppercase block mb-0.5">Dasar:</span>
+                                    <span class="text-brand-cyan font-bold cursor-pointer hover:underline" onclick="event.stopPropagation()">${item.basic}</span> <span class="text-slate-400">(${item.basicT})</span>
+                                </div>
+                                <div class="text-xs text-slate-300 border-t border-slate-700/50 pt-1.5">
+                                    <span class="text-[10px] text-slate-500 uppercase block mb-0.5">Lanjutan:</span>
+                                    <span class="text-brand-emerald font-bold cursor-pointer hover:underline" onclick="event.stopPropagation()">${item.adv}</span> <span class="text-slate-400">(${item.advT})</span>
+                                </div>
+                            </div>
+                        </div>
+                    `).join(''));
+                </script>
+            </div>
+
+            <div class="mt-8 p-4 bg-blue-900/20 border border-blue-500/30 rounded-xl flex items-start gap-4">
+                <div class="text-2xl mt-0.5">⚠️</div>
+                <div>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                        <strong class="text-white">Catatan Penting:</strong> Huruf <strong class="text-brand-cyan text-lg">Z</strong> diucapkan <strong class="text-brand-cyan font-mono bg-slate-800 px-1 rounded">/zi/</strong> dalam bahasa Inggris Amerika (US) dan <strong class="text-brand-cyan font-mono bg-slate-800 px-1 rounded">/zed/</strong> dalam bahasa Inggris Britania (UK).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 2: Anatomi Huruf -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 animate-float-in" style="animation-delay: 0.2s;">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-violet/20 flex items-center justify-center text-2xl border border-brand-violet/30 text-brand-violet shadow-inner">2</div>
+                <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Anatomi Huruf: <span class="text-brand-cyan cursor-pointer">Vowels</span> dan <span class="text-brand-cyan cursor-pointer">Consonants</span></h2>
+            </div>
+            
+            <div class="space-y-8">
+                <!-- Vowels Section -->
+                <div>
+                    <h3 class="text-xl font-bold text-brand-cyan mb-4 flex items-center gap-2"><span>🅰️</span> A. Vokal (A, E, I, O, U)</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Vokal adalah penggerak utama dalam suku kata bahasa Inggris. Setiap huruf vokal umumnya memiliki dua jenis bunyi utama:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-dark-800/80 p-6 rounded-2xl border border-slate-700 shadow-lg relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-2 h-full bg-blue-500/50"></div>
+                            <h4 class="text-lg font-bold text-white mb-2">Short Vowels (Bunyi Pendek)</h4>
+                            <p class="text-sm text-slate-400 mb-4">Biasanya terjadi ketika vokal diapit oleh konsonan.</p>
+                            <ul class="space-y-2 text-slate-300">
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>A: <span class="text-brand-cyan cursor-pointer font-bold">Cat</span></span> <span class="font-mono text-slate-500">/æ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>E: <span class="text-brand-cyan cursor-pointer font-bold">Bed</span></span> <span class="font-mono text-slate-500">/e/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>I: <span class="text-brand-cyan cursor-pointer font-bold">Sit</span></span> <span class="font-mono text-slate-500">/ɪ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>O: <span class="text-brand-cyan cursor-pointer font-bold">Dog</span></span> <span class="font-mono text-slate-500">/ɒ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>U: <span class="text-brand-cyan cursor-pointer font-bold">Cup</span></span> <span class="font-mono text-slate-500">/ʌ/</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-dark-800/80 p-6 rounded-2xl border border-slate-700 shadow-lg relative overflow-hidden">
+                            <div class="absolute top-0 right-0 w-2 h-full bg-purple-500/50"></div>
+                            <h4 class="text-lg font-bold text-white mb-2">Long Vowels (Bunyi Panjang)</h4>
+                            <p class="text-sm text-slate-400 mb-4">Bunyinya sama seperti nama huruf itu sendiri. Sering terjadi jika ada huruf "e" di akhir kata (<em class="text-brand-violet">Magic E</em>).</p>
+                            <ul class="space-y-2 text-slate-300">
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>A: <span class="text-brand-violet cursor-pointer font-bold">Cake</span> <span class="text-xs text-slate-500 ml-1">(vs Cat)</span></span> <span class="font-mono text-slate-500">/eɪ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>E: <span class="text-brand-violet cursor-pointer font-bold">Pete</span> <span class="text-xs text-slate-500 ml-1">(vs Pet)</span></span> <span class="font-mono text-slate-500">/iː/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>I: <span class="text-brand-violet cursor-pointer font-bold">Bike</span> <span class="text-xs text-slate-500 ml-1">(vs Bit)</span></span> <span class="font-mono text-slate-500">/aɪ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>O: <span class="text-brand-violet cursor-pointer font-bold">Bone</span> <span class="text-xs text-slate-500 ml-1">(vs Box)</span></span> <span class="font-mono text-slate-500">/oʊ/</span></li>
+                                <li class="flex justify-between items-center bg-dark-900 px-3 py-2 rounded"><span>U: <span class="text-brand-violet cursor-pointer font-bold">Cube</span> <span class="text-xs text-slate-500 ml-1">(vs Cub)</span></span> <span class="font-mono text-slate-500">/juː/</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Consonants Digraphs Section -->
+                <div>
+                    <h3 class="text-xl font-bold text-brand-emerald mb-4 flex items-center gap-2"><span>🅱️</span> B. Konsonan Gabungan (Consonant Digraphs)</h3>
+                    <p class="text-slate-300 mb-6 leading-relaxed">
+                        Terkadang, dua konsonan bergabung untuk menciptakan satu bunyi yang sama sekali baru:
+                    </p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700">
+                            <div class="text-2xl font-bold text-emerald-400 mb-1">SH</div>
+                            <div class="text-sm font-mono text-slate-500 mb-3">/ʃ/ (sy)</div>
+                            <div class="flex gap-2">
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Shoe</span>
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Wash</span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700">
+                            <div class="text-2xl font-bold text-emerald-400 mb-1">CH</div>
+                            <div class="text-sm font-mono text-slate-500 mb-3">/tʃ/ (c/tc)</div>
+                            <div class="flex gap-2">
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Chair</span>
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Watch</span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700">
+                            <div class="text-2xl font-bold text-emerald-400 mb-1">PH</div>
+                            <div class="text-sm font-mono text-slate-500 mb-3">/f/ (f)</div>
+                            <div class="flex gap-2">
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Photo</span>
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Elephant</span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700">
+                            <div class="text-2xl font-bold text-emerald-400 mb-1">NG</div>
+                            <div class="text-sm font-mono text-slate-500 mb-3">/ŋ/ (ng)</div>
+                            <div class="flex gap-2">
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Sing</span>
+                                <span class="bg-slate-700 px-2 py-1 rounded text-sm text-white cursor-pointer hover:text-brand-emerald">Ring</span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700 sm:col-span-2 md:col-span-2">
+                            <div class="text-2xl font-bold text-emerald-400 mb-1">TH</div>
+                            <div class="text-sm font-mono text-slate-500 mb-3">Memiliki 2 jenis bunyi:</div>
+                            <div class="flex flex-wrap gap-4">
+                                <div class="bg-slate-700/50 p-2 rounded text-sm">
+                                    Keras <span class="font-mono text-brand-emerald">/θ/</span> : <span class="text-white cursor-pointer hover:text-brand-emerald font-bold">Think</span>
+                                </div>
+                                <div class="bg-slate-700/50 p-2 rounded text-sm">
+                                    Lembut <span class="font-mono text-brand-emerald">/ð/</span> : <span class="text-white cursor-pointer hover:text-brand-emerald font-bold">This</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Phonics Dinamika -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 animate-float-in" style="animation-delay: 0.3s;">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-orange-500/20 flex items-center justify-center text-2xl border border-orange-500/30 text-orange-400 shadow-inner">3</div>
+                <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Dinamika <span class="text-brand-cyan cursor-pointer">Phonics</span>: Aturan Bunyi Berubah</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-8">
+                Bahasa Inggris penuh dengan pengecualian. Berikut adalah aturan phonics paling krusial yang sering membingungkan pemula:
+            </p>
+            
+            <div class="space-y-6">
+                <!-- Rule C & G -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg">
+                        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700">
+                            <h4 class="text-lg font-bold text-white flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-orange-500/20 text-orange-400 flex items-center justify-center font-display text-xl border border-orange-500/50">C</span>
+                                Hard & Soft C
+                            </h4>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-dark-900 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-orange-400 font-bold mb-1 flex items-center gap-2"><span>💥</span> Hard C /k/</div>
+                                <p class="text-sm text-slate-400 mb-2">Jika diikuti a, o, u, atau konsonan.</p>
+                                <div class="text-sm text-white space-x-2">
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Car</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Color</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Cute</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Class</span>
+                                </div>
+                            </div>
+                            <div class="bg-dark-900 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-sky-400 font-bold mb-1 flex items-center gap-2"><span>🌬️</span> Soft C /s/</div>
+                                <p class="text-sm text-slate-400 mb-2">Jika diikuti e, i, y.</p>
+                                <div class="text-sm text-white space-x-2">
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Cell</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">City</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Bicycle</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-dark-800 border border-slate-700 rounded-2xl overflow-hidden shadow-lg">
+                        <div class="bg-slate-800 px-6 py-4 border-b border-slate-700">
+                            <h4 class="text-lg font-bold text-white flex items-center gap-3">
+                                <span class="w-8 h-8 rounded-lg bg-green-500/20 text-green-400 flex items-center justify-center font-display text-xl border border-green-500/50">G</span>
+                                Hard & Soft G
+                            </h4>
+                        </div>
+                        <div class="p-6 space-y-4">
+                            <div class="bg-dark-900 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-green-400 font-bold mb-1 flex items-center gap-2"><span>💥</span> Hard G /g/</div>
+                                <p class="text-sm text-slate-400 mb-2">Jika diikuti a, o, u.</p>
+                                <div class="text-sm text-white space-x-2">
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Gate</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Go</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Guest</span>
+                                </div>
+                            </div>
+                            <div class="bg-dark-900 p-4 rounded-xl border border-slate-700/50">
+                                <div class="text-fuchsia-400 font-bold mb-1 flex items-center gap-2"><span>🌬️</span> Soft G /dʒ/ (j)</div>
+                                <p class="text-sm text-slate-400 mb-2">Jika diikuti e, i, y. <span class="text-rose-400 italic text-xs ml-1">Pengecualian: Get, Give, Girl (tetap keras)</span></p>
+                                <div class="text-sm text-white space-x-2">
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Gem</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Giant</span>, 
+                                    <span class="text-brand-cyan cursor-pointer font-bold">Gym</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Silent Letters -->
+                <div class="bg-dark-800 border border-slate-700 rounded-2xl p-6 md:p-8 mt-8 shadow-lg relative overflow-hidden">
+                    <div class="absolute -right-6 -top-6 text-8xl opacity-5 pointer-events-none">🤫</div>
+                    <h3 class="text-xl font-bold text-white mb-2 flex items-center gap-2">🤫 Huruf Bisu (Silent Letters)</h3>
+                    <p class="text-slate-400 mb-6">Banyak kata dalam bahasa Inggris memiliki huruf yang ditulis namun <strong>tidak dibaca</strong> sama sekali.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-rose-400 font-bold mb-2">Silent K</div>
+                            <p class="text-xs text-slate-400 mb-3">Di awal kata sebelum huruf 'n'.</p>
+                            <div class="text-sm flex flex-col gap-1">
+                                <span><span class="text-rose-500 line-through">K</span><span class="text-white cursor-pointer hover:text-brand-cyan">now</span></span>
+                                <span><span class="text-rose-500 line-through">K</span><span class="text-white cursor-pointer hover:text-brand-cyan">nife</span></span>
+                                <span><span class="text-rose-500 line-through">K</span><span class="text-white cursor-pointer hover:text-brand-cyan">nee</span></span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-rose-400 font-bold mb-2">Silent W</div>
+                            <p class="text-xs text-slate-400 mb-3">Di awal kata sebelum huruf 'r'.</p>
+                            <div class="text-sm flex flex-col gap-1">
+                                <span><span class="text-rose-500 line-through">W</span><span class="text-white cursor-pointer hover:text-brand-cyan">rite</span></span>
+                                <span><span class="text-rose-500 line-through">W</span><span class="text-white cursor-pointer hover:text-brand-cyan">rong</span></span>
+                                <span><span class="text-rose-500 line-through">W</span><span class="text-white cursor-pointer hover:text-brand-cyan">rist</span></span>
+                            </div>
+                        </div>
+                        <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-rose-400 font-bold mb-2">Silent B</div>
+                            <p class="text-xs text-slate-400 mb-3">Di akhir kata setelah huruf 'm'.</p>
+                            <div class="text-sm flex flex-col gap-1">
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Com</span><span class="text-rose-500 line-through">b</span></span>
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Bom</span><span class="text-rose-500 line-through">b</span></span>
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Clim</span><span class="text-rose-500 line-through">b</span></span> <!-- Fixed typo clamb -> climb intuitively but kept meaning -->
+                            </div>
+                        </div>
+                        <div class="bg-dark-900/80 p-4 rounded-xl border border-slate-700/50">
+                            <div class="text-rose-400 font-bold mb-2">Silent L</div>
+                            <p class="text-xs text-slate-400 mb-3">Pada kata-kata tertentu.</p>
+                            <div class="text-sm flex flex-col gap-1">
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Wa</span><span class="text-rose-500 line-through">l</span><span class="text-white">k</span></span>
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Ha</span><span class="text-rose-500 line-through">l</span><span class="text-white">f</span></span>
+                                <span><span class="text-white cursor-pointer hover:text-brand-cyan">Shou</span><span class="text-rose-500 line-through">l</span><span class="text-white">d</span></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Spelling -->
+        <section class="glass-card rounded-3xl p-6 md:p-10 animate-float-in" style="animation-delay: 0.4s;">
+            <div class="flex items-center gap-4 mb-6">
+                <div class="w-12 h-12 shrink-0 rounded-2xl bg-brand-accent/20 flex items-center justify-center text-2xl border border-brand-accent/30 text-brand-accent shadow-inner">4</div>
+                <h2 class="text-2xl md:text-3xl font-display font-bold text-white">Seni Pengejaan Kata (<span class="text-brand-cyan cursor-pointer">Spelling Mechanics</span>)</h2>
+            </div>
+            <p class="text-slate-300 leading-relaxed mb-8">
+                Mengeja sangat penting untuk kelancaran administrasi, seperti menyebutkan nama, alamat email, atau alamat rumah.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <!-- Awas Tertukar -->
+                <div class="bg-rose-900/20 border border-rose-500/30 p-6 rounded-2xl">
+                    <h3 class="text-lg font-bold text-rose-400 mb-4 flex items-center gap-2"><span>🚨</span> Kesalahan Umum (Awas Tertukar!)</h3>
+                    <p class="text-slate-300 text-sm mb-4">Bagi penutur bahasa Indonesia, tiga huruf ini sering memicu kebingungan saat mengeja cepat:</p>
+                    <div class="space-y-3">
+                        <div class="bg-dark-900/80 p-3 rounded-xl border border-slate-700 flex justify-between items-center">
+                            <span class="text-white font-bold text-xl">Huruf A</span>
+                            <span class="text-rose-400 font-mono">dieja /ei/</span>
+                        </div>
+                        <div class="bg-dark-900/80 p-3 rounded-xl border border-slate-700 flex justify-between items-center">
+                            <span class="text-white font-bold text-xl">Huruf E</span>
+                            <span class="text-rose-400 font-mono">dieja /i/</span>
+                        </div>
+                        <div class="bg-dark-900/80 p-3 rounded-xl border border-slate-700 flex justify-between items-center">
+                            <span class="text-white font-bold text-xl">Huruf I</span>
+                            <span class="text-rose-400 font-mono">dieja /ai/</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Double & Email -->
+                <div class="space-y-6">
+                    <div>
+                        <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2"><span>📧</span> Mengeja Alamat Email</h3>
+                        <p class="text-slate-400 text-sm mb-3">Di era digital, mengeja simbol email dengan benar adalah keterampilan wajib.</p>
+                        <div class="bg-dark-800 p-4 rounded-xl border border-slate-700 text-sm grid grid-cols-2 gap-2 text-slate-300 mb-4">
+                            <div><strong class="text-brand-cyan text-lg">@</strong> dibaca <em>at</em></div>
+                            <div><strong class="text-brand-cyan text-lg">.</strong> dibaca <em>dot</em></div>
+                            <div><strong class="text-brand-cyan text-lg">_</strong> dibaca <em>underscore</em></div>
+                            <div><strong class="text-brand-cyan text-lg">-</strong> dibaca <em>hyphen/dash</em></div>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700">
+                            <p class="text-xs text-slate-400 mb-1">Contoh Kasus: <strong>john.doe_89@gmail.com</strong></p>
+                            <p class="text-brand-cyan font-mono text-sm leading-relaxed">"J-O-H-N <span class="text-white">dot</span> D-O-E <span class="text-white">underscore</span> eight-nine <span class="text-white">at</span> G-M-A-I-L <span class="text-white">dot</span> com"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips Box: Double -->
+            <div class="bg-gradient-to-r from-brand-gold/20 to-yellow-600/10 border border-brand-gold/30 p-5 rounded-2xl flex items-start gap-4">
+                <div class="text-3xl">💡</div>
+                <div class="w-full">
+                    <h4 class="text-brand-gold font-bold mb-2">Menggunakan "Double"</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed mb-3">
+                        Untuk menghindari penyebutan huruf yang sama secara berulang dan kaku, gunakan kata <strong class="text-white"><span class="text-brand-cyan cursor-pointer hover:underline">double</span></strong>.
+                    </p>
+                    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                        <div class="bg-dark-900/80 p-3 rounded-lg border border-yellow-700/30 flex items-center justify-between">
+                            <span class="text-white font-bold tracking-widest"><span class="text-brand-cyan cursor-pointer hover:underline">Success</span>:</span> 
+                            <span class="font-mono text-brand-gold">S-U-<span class="text-white">double C</span>-E-<span class="text-white">double S</span></span>
+                        </div>
+                        <div class="bg-dark-900/80 p-3 rounded-lg border border-yellow-700/30 flex items-center justify-between">
+                            <span class="text-white font-bold tracking-widest"><span class="text-brand-cyan cursor-pointer hover:underline">Book</span>:</span> 
+                            <span class="font-mono text-brand-gold">B-<span class="text-white">double O</span>-K</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="border-t border-slate-800/50 bg-dark-900/60 py-8 backdrop-blur-sm relative z-10 mt-12">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <p class="text-slate-500 font-sans text-sm">&copy; 2026 EnglishPath. Standalone Module System.</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script>
+        // 1. Audio System
+        const SoundController = {
+            ctx: null,
+            init: function() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            },
+            play: function(type) {
+                if (!this.ctx) this.init();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+
+                const t = this.ctx.currentTime;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+
+                switch (type) {
+                    case 'click':
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(600, t);
+                        osc.frequency.exponentialRampToValueAtTime(300, t + 0.05);
+                        gain.gain.setValueAtTime(0.1, t);
+                        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.05);
+                        osc.start(t); osc.stop(t + 0.05);
+                        break;
+                    case 'pop':
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(800, t);
+                        osc.frequency.exponentialRampToValueAtTime(400, t + 0.1);
+                        gain.gain.setValueAtTime(0.1, t);
+                        gain.gain.exponentialRampToValueAtTime(0.01, t + 0.1);
+                        osc.start(t); osc.stop(t + 0.1);
+                        break;
+                    case 'success':
+                        this.playNote(523.25, t, 0.2, 'sine'); 
+                        this.playNote(659.25, t + 0.1, 0.4, 'sine'); 
+                        break;
+                    case 'error':
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(150, t);
+                        osc.frequency.linearRampToValueAtTime(100, t + 0.2);
+                        gain.gain.setValueAtTime(0.1, t);
+                        gain.gain.linearRampToValueAtTime(0.01, t + 0.2);
+                        osc.start(t); osc.stop(t + 0.2);
+                        break;
+                }
+            },
+            playNote: function(freq, time, dur, type) {
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, time);
+                osc.connect(gain);
+                gain.connect(this.ctx.destination);
+                gain.gain.setValueAtTime(0.1, time);
+                gain.gain.exponentialRampToValueAtTime(0.01, time + dur);
+                osc.start(time);
+                osc.stop(time + dur);
+            }
+        };
+
+        function playSound(type) { SoundController.play(type); }
+
+        // 2. Dictionary Tooltip Logic
+        document.addEventListener('mouseup', async function(e) {
+            const tooltip = document.getElementById('dictionary-tooltip');
+            if (tooltip.contains(e.target)) return;
+
+            const selection = window.getSelection();
+            const text = selection.toString().trim();
+
+            if (text && text.length > 1 && /^[a-zA-Z]+$/.test(text)) { 
+                const range = selection.getRangeAt(0);
+                const rect = range.getBoundingClientRect();
+                
+                tooltip.style.left = `${rect.left + window.scrollX}px`;
+                tooltip.style.top = `${rect.bottom + window.scrollY + 10}px`;
+                tooltip.style.display = 'block';
+                
+                playSound('pop');
+                
+                document.getElementById('dt-word').textContent = text;
+                document.getElementById('dt-content').innerHTML = '<span class="animate-pulse text-brand-cyan">Sedang mencari definisi...</span>';
+
+                try {
+                    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${text}`);
+                    if (!response.ok) throw new Error('Not found');
+                    const data = await response.json();
+                    
+                    const def = data[0].meanings[0].definitions[0].definition;
+                    const type = data[0].meanings[0].partOfSpeech;
+                    
+                    document.getElementById('dt-content').innerHTML = `
+                        <span class="italic text-brand-violet text-xs mb-1 block px-2 py-0.5 bg-brand-violet/10 rounded inline-block">${type}</span><br>
+                        ${def}
+                    `;
+                } catch (err) {
+                    document.getElementById('dt-content').innerHTML = `
+                        Definisi bahasa Inggris tidak ditemukan di API.<br>
+                        <a href="https://translate.google.com/?sl=en&tl=id&text=${text}&op=translate" target="_blank" class="text-brand-cyan underline mt-2 block font-bold hover:text-cyan-300">Cek Google Translate &rarr;</a>
+                    `;
+                }
+            } else {
+                tooltip.style.display = 'none';
+            }
+        });
+
+        function closeTooltip() { document.getElementById('dictionary-tooltip').style.display = 'none'; }
+
+        // 3. Particles Init
+        particlesJS("particles-js", {
+            "particles": {
+                "number": { "value": 50, "density": { "enable": true, "value_area": 900 } },
+                "color": { "value": ["#06b6d4", "#8b5cf6"] },
+                "shape": { "type": "circle" },
+                "opacity": { "value": 0.3, "random": true },
+                "size": { "value": 3, "random": true },
+                "line_linked": { "enable": true, "distance": 150, "color": "#475569", "opacity": 0.2, "width": 1 },
+                "move": { "enable": true, "speed": 1, "direction": "none", "random": true, "out_mode": "out" }
+            },
+            "interactivity": {
+                "detect_on": "window", 
+                "events": { 
+                    "onhover": { "enable": true, "mode": "grab" }, 
+                    "onclick": { "enable": true, "mode": "push" } 
+                },
+                "modes": { 
+                    "grab": { "distance": 140, "line_linked": { "opacity": 0.8 } },
+                    "push": { "particles_nb": 3 },
+                }
+            },
+            "retina_detect": true
+        });
+    </script>
+</body>
+</html>
